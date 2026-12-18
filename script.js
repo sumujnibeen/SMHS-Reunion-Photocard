@@ -215,31 +215,74 @@
     setZoom(st.zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06));
   }, { passive: false });
 
-  const modal = $('modal'), outImg = $('outImg'), dlHelp = $('dlHelp');
-  let lastUrl = null;
-  const restricted = /iPhone|iPad|iPod|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|; wv\)/i.test(navigator.userAgent);
+  const modal = $('modal'), outImg = $('outImg'), dlHelp = $('dlHelp'), shareBtn = $('shareImg');
+  const ua = navigator.userAgent;
+  const fbApp = /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(ua);
+  const inApp = fbApp || /Line\/|; wv\)/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const isAndroid = /Android/i.test(ua);
+  let lastUrl = null, lastDataUrl = null, lastBlob = null;
 
-  function showModal() { if (lastUrl) { outImg.src = lastUrl; modal.hidden = false; } }
+  // Popup (Messenger / Facebook / Instagram)
+  const popup = $('popup'), popupBox = $('popupBox'), guideImg = $('guideImg');
+  let popupTimer = null;
+  function closePopup() { clearTimeout(popupTimer); popup.hidden = true; }
+  if (fbApp) {
+    popup.hidden = false;
+    popupTimer = setTimeout(closePopup, 10000);
+  }
+  $('popupClose').onclick = closePopup;
+  popup.onclick = e => { if (e.target === popup) closePopup(); };
+  $('guideBtn').onclick = () => {
+    clearTimeout(popupTimer);
+    guideImg.src = 'image/guide.png';
+    popupBox.classList.add('guide');
+  };
+
+  // In-app notice
+  if (inApp) {
+    $('inapp').hidden = false;
+    if (isAndroid) $('openChrome').hidden = false;
+  }
+  $('openChrome').onclick = () => {
+    location.href = 'intent://' + location.host + location.pathname + location.search +
+      '#Intent;scheme=https;package=com.android.chrome;end';
+  };
+  $('copyLink').onclick = async () => {
+    try { await navigator.clipboard.writeText(location.href); alert('লিংক কপি হয়েছে। Chrome বা Safari-তে পেস্ট করে খুলুন।'); }
+    catch (e) { prompt('লিংকটি কপি করুন:', location.href); }
+  };
+
+  function showModal() {
+    if (!lastDataUrl) return;
+    outImg.src = lastDataUrl;
+    shareBtn.hidden = !(lastBlob && navigator.canShare && navigator.canShare({ files: [new File([lastBlob], 'card.png', { type: 'image/png' })] }));
+    modal.hidden = false;
+  }
   $('closeModal').onclick = () => { modal.hidden = true; };
   $('showImg').onclick = showModal;
   modal.onclick = e => { if (e.target === modal) modal.hidden = true; };
+  shareBtn.onclick = async () => {
+    try { await navigator.share({ files: [new File([lastBlob], 'shishukoli-punormilon-2027.png', { type: 'image/png' })] }); }
+    catch (e) { /* cancelled */ }
+  };
 
   function download() {
     if (!photo) { alert('আগে একটি ছবি আপলোড করুন।'); return; }
     render();
-    let dataUrl;
     try {
-      dataUrl = cv.toDataURL('image/png');
+      lastDataUrl = cv.toDataURL('image/png');
     } catch (err) {
       alert('Rendering failed. Please try again or use a different browser.');
       return;
     }
     cv.toBlob(blob => {
       if (!blob) { alert('ডাউনলোড করা যায়নি, আবার চেষ্টা করুন।'); return; }
+      lastBlob = blob;
       if (lastUrl) URL.revokeObjectURL(lastUrl);
       lastUrl = URL.createObjectURL(blob);
       dlHelp.hidden = false;
-      if (restricted) { showModal(); return; }
+      if (inApp || isIOS) { showModal(); return; }
       const a = document.createElement('a');
       a.href = lastUrl;
       a.download = 'shishukoli-punormilon-2027.png';
