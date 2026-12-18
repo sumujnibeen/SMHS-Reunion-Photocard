@@ -4,7 +4,7 @@ A simple web tool for creating a personalised photo card for the **2nd Reunion 2
 
 Upload your photo, set your name and batch, and download the finished card. Everything runs in the browser. No photo or data is sent to or stored on any server.
 
-**Live site:** `https://sumujnibeen.github.io/SMHS-Reunion-Photocard/`
+<a href="https://sumujnibeen.github.io/SMHS-Reunion-Photocard/">**Live site :**</a> `https://sumujnibeen.github.io/SMHS-Reunion-Photocard`
 
 ## Features
 
