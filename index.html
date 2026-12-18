@@ -14,6 +14,14 @@
 <main class="app">
   <h1 class="sr">শিশুকলি ২য় পুনর্মিলনী ২০২৭ ফটোকার্ড</h1>
 
+  <div class="inapp" id="inapp" hidden>
+    <p>এই ব্রাউজারে ডাউনলোড আটকে যেতে পারে। Chrome বা Safari-তে খুলে ডাউনলোড করুন।</p>
+    <div class="inrow">
+      <button type="button" id="openChrome" class="btn" hidden>Chrome-এ খুলুন</button>
+      <button type="button" id="copyLink" class="btn">লিংক কপি করুন</button>
+    </div>
+  </div>
+
   <div class="stage" id="stage"> 
     <canvas id="cv" width="2048" height="2048"></canvas>
     <button class="pick" id="pickBtn" type="button">📷 Upload image</button>
@@ -21,6 +29,18 @@
   <input type="file" id="file" accept="image/*" hidden>
 
   <section class="editor">
+    <div class="fields">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" maxlength="40" placeholder="English or Bangla" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="batch">Batch</label>
+        <input type="text" id="batch" maxlength="4" inputmode="numeric" placeholder="English" autocomplete="off">
+      </div>
+    </div>
+
+    <span class="alabel">Adjust image</span>
     <div class="ctrl">
       <div class="zoombox">
         <div class="zrow">
@@ -34,17 +54,6 @@
         <button type="button" class="icon left" data-mv="-1,0" aria-label="Left">←</button>
         <button type="button" class="icon right" data-mv="1,0" aria-label="Right">→</button>
         <button type="button" class="icon down" data-mv="0,1" aria-label="Down">↓</button>
-      </div>
-    </div>
-
-    <div class="fields">
-      <div class="field">
-        <label for="name">Name</label>
-        <input type="text" id="name" maxlength="40" placeholder="English or Bangla" autocomplete="off">
-      </div>
-      <div class="field">
-        <label for="batch">Batch</label>
-        <input type="text" id="batch" maxlength="4" inputmode="numeric" placeholder="English" autocomplete="off">
       </div>
     </div>
 
@@ -68,9 +77,25 @@
   <div class="mbox">
     <img id="outImg" alt="Card">
     <p>ছবিটি চেপে ধরে রাখুন এবং “Save image” এ ক্লিক করুন।</p>
-    <button type="button" id="closeModal" class="btn">বন্ধ করুন</button>
+    <div class="inrow">
+      <button type="button" id="shareImg" class="btn" hidden>Share / Save</button>
+      <button type="button" id="closeModal" class="btn">বন্ধ করুন</button>
+    </div>
   </div>
 </div>
+<div class="popup" id="popup" hidden>
+  <div class="pbox" id="popupBox" role="dialog" aria-modal="true">
+    <button type="button" class="pclose" id="popupClose" aria-label="Close">✕</button>
+    <div class="ptext">
+      <p class="ptitle">ম্যাসেঞ্জার বা ফেসবুক থেকে ডাউনলোড হবে না</p>
+      <p>থ্রি ডট (...) এ ক্লিক করে “Open in browser” এ ক্লিক করুন।</p>
+      <button type="button" id="guideBtn" class="btn">কিভাবে ব্রাউজারে ওপেন করবেন জানতে ক্লিক করুন</button>
+      <div class="pbar"><span></span></div>
+    </div>
+    <img class="pguide" id="guideImg" alt="Open in browser guide">
+  </div>
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>
