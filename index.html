@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>শিশুকলি পুনর্মিলনী ২০২৭ ফটোকার্ড</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..800&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="image/smhs logo.png">
+</head>
+<body>
+<main class="app">
+  <h1 class="sr">শিশুকলি ২য় পুনর্মিলনী ২০২৭ ফটোকার্ড</h1>
+
+  <div class="stage" id="stage"> 
+    <canvas id="cv" width="2048" height="2048"></canvas>
+    <button class="pick" id="pickBtn" type="button">📷 Upload image</button>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+
+  <section class="editor">
+    <div class="ctrl">
+      <div class="zoombox">
+        <div class="zrow">
+          <button id="zout" type="button" class="icon sm" aria-label="Zoom out">−</button>
+          <input type="range" id="zoom" aria-label="Zoom" min="1" max="4" step="0.01" value="1">
+          <button id="zin" type="button" class="icon sm" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <div class="dpad">
+        <button type="button" class="icon up" data-mv="0,-1" aria-label="Up">↑</button>
+        <button type="button" class="icon left" data-mv="-1,0" aria-label="Left">←</button>
+        <button type="button" class="icon right" data-mv="1,0" aria-label="Right">→</button>
+        <button type="button" class="icon down" data-mv="0,1" aria-label="Down">↓</button>
+      </div>
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" maxlength="40" placeholder="English or Bangla" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="batch">Batch</label>
+        <input type="text" id="batch" maxlength="4" inputmode="numeric" placeholder="English" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="row">
+      <button id="changeBtn" type="button" class="btn">📷 Change photo</button>
+      <button id="resetBtn" type="button" class="btn">↺ Reset</button>
+    </div>
+
+    <button id="dl" type="button" class="btn big">⬇ Download</button>
+    <p id="dlHelp" class="help" hidden>ডাউনলোড না হলে <button type="button" id="showImg" class="link">এখানে চাপুন</button></p>
+  </section>
+
+  <footer class="credit">
+    <span>Made by</span>
+    <a href="https://sumujnibeen.github.io/s.mujnibeen/" target="_blank" rel="noopener">Shafiul Mujnibeen</a>
+    <span>Batch 2020</span>
+  </footer>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="mbox">
+    <img id="outImg" alt="Card">
+    <p>ছবিটি চেপে ধরে রাখুন এবং “Save image” এ ক্লিক করুন।</p>
+    <button type="button" id="closeModal" class="btn">বন্ধ করুন</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
